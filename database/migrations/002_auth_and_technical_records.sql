@@ -1,6 +1,7 @@
 -- Migration 002: Managed Auth ownership, row-level security, and technical office records.
 -- Requires Neon Managed Auth and the Neon Data API.
 ALTER TABLE public.organizations ADD COLUMN IF NOT EXISTS owner_auth_id text;
+ALTER TABLE public.daily_reports ADD COLUMN IF NOT EXISTS location text;
 CREATE UNIQUE INDEX IF NOT EXISTS idx_organizations_owner_auth_id
   ON public.organizations(owner_auth_id) WHERE owner_auth_id IS NOT NULL;
 
